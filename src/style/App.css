@@ -22,3 +22,31 @@
     margin-bottom: 32px;
     white-space: nowrap;
 }
+
+/* 다크/라이트 모드에 따른 배경색과 글자색 설정 */
+:root {
+  color-scheme: light;
+  --page-bg: #fff;
+  --page-text: #171717;
+  --header-bg: rgb(255 255 255 / 60%);
+  --surface-bg: #fff;
+  --border-color: #000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #121212;
+  --page-text: #f5f5f5;
+  --header-bg: rgb(18 18 18 / 85%);
+  --surface-bg: #262626;
+  --border-color: #fff;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+}
+
+.monthly-event-box {
+  border: 1px solid var(--border-color, currentColor);
+}

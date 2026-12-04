@@ -7,8 +7,7 @@ import monthEvent from '../../data/monthEvent';
 import '../../style/App.css';
 
 const boxDesign = `
-    border 
-    border-black 
+    monthly-event-box
     box-border 
     w-49/100 
     h-9/10`;

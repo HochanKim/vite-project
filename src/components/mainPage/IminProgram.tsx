@@ -16,7 +16,7 @@ function IminProgram() {
                         <div key={program.id} className={`w-full mx-1`}>
                             <Link to={program.link} className='w-full h-full flex flex-col'>
                                 <img src={program.src} alt={program.alt} className={`w-full h-64 object-cover`}/>
-                                <div className={`bg-white p-4 flex flex-col flex-1`}>
+                                <div className={`bg-(--surface-bg) p-4 flex flex-col flex-1`}>
                                     <h2 className={`text-2xl font-semibold mb-2`}>
                                         {program.title}
                                     </h2>  

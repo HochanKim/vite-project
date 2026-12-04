@@ -2,10 +2,15 @@ import companyLogo from '../../assets/companyLogo.png';
 import menuData from '../../data/menuData';
 import { Link } from "react-router-dom";
 
-function Header() {
+type HeaderProps = {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+};
+
+function Header({ theme, onToggleTheme }: HeaderProps) {
   // 헤더 컴포넌트
   return (
-    <header className={`max-w-full h-20 fixed inset-0 z-100 bg-white/60`}>
+    <header className={`max-w-full h-20 fixed inset-0 z-100 bg-(--header-bg)`}>
       <div className={`w-9/10 mx-auto flex items-center justify-between py-4`}>
         {/* 회사 로고 */}
         <Link to="/" className='shrink-0'>
@@ -25,7 +30,7 @@ function Header() {
                   </span>
                 </Link>
                 {/* 서브 메뉴 */}
-                <ul className='absolute top-full left-1/2 -translate-x-1/2 min-w-max bg-white 
+                <ul className='absolute top-full left-1/2 -translate-x-1/2 min-w-max bg-(--surface-bg)
                   rounded-xl shadow-lg
                   invisible opacity-0
                   group-hover:visible group-hover:opacity-100
@@ -51,6 +56,15 @@ function Header() {
           <span className='text-xl align-middle font-bold whitespace-nowrap'>
             &#9742; 02-549-5993
           </span>
+
+          {/* 라이트/다크 모드 토글 버튼 */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className='rounded-md border px-3 py-1 text-sm whitespace-nowrap'
+          >
+            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+          </button>
         </div>
       </div>
     </header>
