@@ -37,7 +37,7 @@ function MonthlyEvent() {
     const moveTo = useNavigate();
 
     return(
-        <section className={`w-9/10 h-screen mx-auto box-border py-20`}>
+        <section className="section-layout">
             {/* 섹션 타이틀 */}
             <h1 className='title-tag'>이달의 행사 안내</h1>
 
