@@ -1,39 +1,24 @@
-import Button from '../common/Button';
-import iminPrograms from '../../data/iminPrograms'; // 이민 프로그램 섹션에 적용할 컨텐츠 파일
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
+import iminPrograms from '../../data/iminPrograms'
 
-// 공통 CSS 설정
-import '../../style/App.css';
-
-function IminProgram() {
-    return (
-        <section className={`bg-[#0B1F33]`}>
-            <div className="section-layout relative">
-                <h1 className='title-tag text-white'>이민 프로그램 안내</h1>
-                <Button variant="long_button" className={`absolute top-20 right-0`}>전체 프로그램 보기 →</Button>
-                <div className={`flex justify-between items-stretch box-border w-full cursor-pointer`}>
-                    {iminPrograms.map((program) => (
-                        <div key={program.id} className={`w-full mx-1`}>
-                            <Link to={program.link} className='w-full h-full flex flex-col'>
-                                <img src={program.src} alt={program.alt} className={`w-full h-64 object-cover`}/>
-                                <div className={`bg-(--surface-bg) p-4 flex flex-col flex-1`}>
-                                    <h2 className={`text-2xl font-semibold mb-2`}>
-                                        {program.title}
-                                    </h2>  
-                                    <p className={`mb-20 text-xl`}>
-                                        {program.script}
-                                    </p>
-                                    <p className={`mt-auto`}>
-                                        {program.move} →
-                                    </p>
-                                </div>
-                            </Link>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
+export default function IminProgram() {
+  return (
+    <section id="programs" className="club-dark">
+      <div className="club-width club-pad">
+        <h2>대표 이민 프로그램</h2>
+        {/* 같은 카드 목록을 화면 너비에 따라 CSS Grid가 4열 또는 2열로 배치합니다. */}
+        <div className="club-grid">
+          {iminPrograms.map(program => (
+            // 카드 전체를 하나의 링크로 감싸 사진이나 설명을 눌러도 해당 지역 경로로 이동합니다.
+            <Link key={program.id} to={program.link} className="club-card">
+              <img src={program.src} alt={program.alt} />
+              <h3>{program.title}</h3>
+              <p>{program.script}</p>
+              <strong>{program.move} →</strong>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
-
-export default IminProgram;

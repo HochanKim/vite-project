@@ -1,143 +1,61 @@
-import slideBanners from '../../data/slideBanners';  // 슬라이드 배너에 적용할 컨텐츠 파일
+import { useState } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination, A11y } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+import slideBanners from '../../data/slideBanners'
+import skyline from '../../assets/main/manhattan.png'
 
-// 필요한 swiper 컴포넌트 가져오기
-import { Swiper, SwiperSlide } from 'swiper/react';
+// 배너 아래에 표시할 [수치, 설명] 쌍입니다. 슬라이드가 바뀌어도 같은 내용을 보여줍니다.
+const facts = [
+  ['1984', '설립 연도'], ['40+', '년간의 상담 경험'],
+  ['1:1', '맞춤 상담'], ['4', '개 지역 프로그램'],
+]
 
-// 필요한 swiper 추가 스타일 가져오기
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
-// 사용할 기능(모듈) 가져오기
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-
-// 공통 CSS 설정
-import '../../style/App.css';
-
-const bannerHeight =`w-full h-screen` /* h-screen = 'height: 100vh;' */;
-
-const bannerText01 =`
-    font-semibold
-    text-white
-    text-6xl
-    leading-20
-`;
-
-const bannerText02 =`
-    font-medium
-    text-white
-    text-2xl
-    leading-8
-`;
-
-function MyBanner() {
-    return (
-        <Swiper
-            // Swiper에서 사용할 모듈들을 배열로 등록
-            modules={[Navigation, Pagination, Autoplay]}
-            spaceBetween={50} // 슬라이드 사이 여백
-            slidesPerView={1} // 한 번에 보여줄 슬라이드 개수
-            loop={true} // 무한 반복 여부
-
-            navigation={false} // 이전/다음 버튼 사용 여부
-            pagination={{ clickable: true }} // 페이지 버튼 사용 여부
-            autoplay={{
-                delay: 5000, // 5초마다 자동 슬라이드
-                disableOnInteraction: false, // 사용자가 드래그해도 자동 재생 유지
-            }}
-            className={
-                `${bannerHeight}
-                mySwiper`
-            }
-        >
-            {/* 슬라이드 배너 영역 */}
-            {slideBanners.map((banner) => (
-                <SwiperSlide 
-                    key={banner.id}
-                    className={`relative`}
-                >
-                    {/* 컨텐츠 영역 (이미지 or 비디오) */}
-                    {banner.type === "image"
-                     ? (
-                    // type값이 "image"와 일치할 경우 (True)
-                            <img src={banner.src} 
-                                alt={banner.type}
-                                className={`w-full h-full absolute inset-0 object-cover object-center`}/>
-                    ) : (
-                    // type값이 "image"와 다를 경우 (False)
-                            <video src={banner.src} 
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                className={`w-full h-full absolute inset-0 object-cover object-center`}/>
-                        )
-                    }
-                    
-                    {/* 네이비 그라데이션 */}
-                    <div className="absolute inset-0 bg-linear-to-r from-[#0B1F33]/90 via-[#0B1F33]/50 to-transparent" />
-                    
-                    {/* 배너 위 텍스트 영역 - 첫 번째 */}
-                    <div className={`absolute left-20 bottom-20`}>
-                        <p className={`${bannerText01}`}>
-                            {banner.id1_title01}
-                        </p>
-                        <p className={`
-                            ${bannerText01}
-                            mt-0
-                            mb-6
-                        `}>
-                            <span className="text-[#BD9565] text-shadow">{banner.id1_highlight}</span> {banner.id1_title02}
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id1_text01}
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id1_text02}
-                        </p>
-                    </div>
-
-                    {/* 배너 위 텍스트 영역 - 두 번째 */}
-                    <div className={`absolute left-20 bottom-20`}>
-                        <p className={`${bannerText01}`}>
-                            {banner.id2_title01}
-                        </p>
-                        <p className={`${bannerText01} mt-0 mb-8`}>
-                            <span className="text-[#FFD700] text-shadow">
-                                {banner.id2_highlight01}
-                            </span> 
-                            &nbsp;{banner.id2_title02}&nbsp;
-                            <span className="text-[#003399] text-shadow">
-                                {banner.id2_highlight02}
-                            </span>
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id2_text01}
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id2_text02}
-                        </p>
-                    </div>
-
-                    {/* 배너 위 텍스트 영역 - 세 번째 */}
-                    <div className={`absolute left-20 bottom-20`}>
-                        <p className={`${bannerText01}`}>
-                            {banner.id3_title01}
-                        </p>
-                        <p className={`${bannerText01} mt-0 mb-8`}>
-                            {banner.id3_title02}
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id3_text01}
-                        </p>
-                        <p className={`${bannerText02}`}>
-                            {banner.id3_text02}
-                        </p>
-                    </div>
-                </SwiperSlide>
-            ))}
-        </Swiper>
-    )
+export default function MyBanner() {
+  const [playing, setPlaying] = useState(false)
+  // 기기에서 동작 줄이기를 켰다면 Swiper의 자동 넘김과 전환 애니메이션을 끕니다.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return (
+    <section className="club-hero" aria-label="이민 컨설팅 안내">
+      {/* 기본 전환 간격은 8초입니다. 슬라이드를 바꿀 때 playing을 초기화해 이전 영상을 멈춥니다. */}
+      <Swiper modules={[Pagination, Autoplay, A11y]} loop
+        pagination={{ clickable: true }} speed={reduceMotion ? 0 : 750}
+        autoplay={reduceMotion ? false : { delay: 8000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        onSlideChange={() => setPlaying(false)}>
+        {slideBanners.map(banner => (
+          <SwiperSlide key={banner.id}>
+            {/* 영상 배너는 뉴욕 사진으로 시작하고, 영상 보기 버튼을 눌렀을 때만 video를 렌더링합니다. */}
+            {banner.type === 'video' && playing
+              ? <video className="club-media" src={banner.src} autoPlay muted loop playsInline />
+              : <img className="club-media" src={banner.type === 'video' ? skyline : banner.src} alt="" />}
+            <div className="club-width club-copy">
+              {/* 배너마다 문구 필드가 달라서 ??로 왼쪽부터 null이나 undefined가 아닌 첫 값을 선택합니다. */}
+              <h1>
+                <small>{banner.id1_title01 ?? banner.id2_title01 ?? banner.id3_title01}</small>
+                <em>{banner.id1_highlight ?? banner.id2_highlight01}</em>{' '}
+                {banner.id1_title02 ?? banner.id2_title02 ?? banner.id3_title02} {banner.id2_highlight02}
+              </h1>
+              <p>{banner.id1_text01 ?? banner.id2_text01 ?? banner.id3_text01}<br />
+                {banner.id1_text02 ?? banner.id2_text02 ?? banner.id3_text02}</p>
+              <div className="club-actions">
+                <a className="club-button" href="tel:025495993">상담 예약하기 →</a>
+                <a className="club-button outline" href="#stories">성공사례 보기 →</a>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+      {/* 퀵메뉴와 요약 정보는 Swiper 밖에 두어 배경과 함께 넘어가지 않도록 합니다. */}
+      <aside className="club-rail">
+        <a href="tel:025495993"><span>↗</span>상담 예약</a>
+        <a href="#events"><span>◷</span>설명회</a>
+        <a href="#programs"><span>◎</span>프로그램</a>
+      </aside>
+      {/* dl은 설명 목록입니다. dt에 항목 이름을, dd에 값을 넣고 표시 순서는 CSS에서 바꿉니다. */}
+      <dl className="club-width club-facts">
+        {facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </section>
+  )
 }
-
-export default MyBanner;
