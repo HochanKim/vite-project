@@ -8,8 +8,10 @@ import skyline from '../../assets/main/manhattan.png'
 
 // 배너 아래에 표시할 [수치, 설명] 쌍입니다. 슬라이드가 바뀌어도 같은 내용을 보여줍니다.
 const facts = [
-  ['1984', '설립 연도'], ['40+', '년간의 상담 경험'],
-  ['1:1', '맞춤 상담'], ['4', '개 지역 프로그램'],
+  ['1984', '설립 연도'], 
+  ['40+', '년간의 수속 경험'],
+  ['1:1', '맞춤 상담'], 
+  ['4', '개 지역 프로그램'],
 ]
 
 export default function MyBanner() {
@@ -54,7 +56,11 @@ export default function MyBanner() {
       </aside>
       {/* dl은 설명 목록입니다. dt에 항목 이름을, dd에 값을 넣고 표시 순서는 CSS에서 바꿉니다. */}
       <dl className="club-width club-facts">
-        {facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        {facts.map(([value, label]) => 
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>)}
       </dl>
     </section>
   )

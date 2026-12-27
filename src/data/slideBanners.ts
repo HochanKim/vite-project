@@ -1,5 +1,5 @@
 // 메인 페이지의 슬라이드 배너 영역에 게시할 이미지, 비디오 등 컨텐츠 불러오기
-import mainBanner01 from '../assets/main/usa_main01.mp4';
+import mainBanner01 from '../assets/main/manhattan.png';
 import mainBanner02 from '../assets/main/europe01.jpg';
 import mainBanner03 from '../assets/main/top25_ceo_pc.png';
 
@@ -38,7 +38,7 @@ const slideBanners: SlideBannerItem[] = [
   {
     // 슬라이드 배너 1st
     id: 1,
-    type: "video",
+    type: "image",
     src: mainBanner01,
 
     id1_title01: "글로벌 자산과 미래를 잇는",

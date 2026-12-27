@@ -11,6 +11,7 @@
   --gutter: max(6.5vw, (100vw - 1252px) / 2);
   --serif: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
 }
+
 /* html에 data-theme="dark"가 설정되면 같은 변수명을 쓰는 영역의 색상이 함께 바뀝니다. */
 :root[data-theme="dark"] {
   --ink: #f3f4f6;
@@ -26,12 +27,23 @@
   word-break: keep-all;
 }
 .club-home { color: var(--ink); }
+
 /* #링크로 이동할 때 고정 헤더가 섹션 상단을 가리지 않도록 스크롤 위치에 여유를 둡니다. */
-.club-home section { scroll-margin-top: 82px; }
-.club-width { margin-inline: auto; width: min(87%, 1252px); }
+.club-home section { 
+  scroll-margin-top: 82px; 
+}
+.club-width { 
+  margin-inline: auto; 
+  width: min(80%, 1252px); 
+}
+
 /* clamp(최솟값, 기준값, 최댓값)로 화면 폭에 따라 위아래 여백을 60~92px 범위에서 조절합니다. */
-.club-pad { padding-block: clamp(60px, 5.4vw, 92px); }
-.club-header button, .club-home button { cursor: pointer; }
+.club-pad { 
+  padding-block: clamp(60px, 5.4vw, 92px); 
+}
+.club-header button, .club-home button { 
+  cursor: pointer; 
+}
 .club-header, .club-actions, .club-header nav, .club-home footer .club-width > div {
   display: flex;
   align-items: center;
@@ -201,7 +213,7 @@
 #experts small, #experts a { color: var(--gold); }
 #experts p { margin-top: 22px; line-height: 1.8; }
 .club-team { display: flex; align-self: stretch; }
-.club-team img { width: 33.333%; object-fit: cover; object-position: center; }
+.club-team img { width: 68%; object-fit: cover; object-position: center; }
 .club-event span { font: 40px Georgia,serif; min-width: 125px; }
 .club-event a:nth-child(2) { flex: 1; }
 .club-event p { color: var(--muted); margin-top: 8px; }

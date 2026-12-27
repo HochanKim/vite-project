@@ -4,10 +4,9 @@ import MyBanner from '../components/mainPage/MyBanner'
 import MonthlyEvent from '../components/mainPage/MonthlyEvent'
 import IminProgram from '../components/mainPage/IminProgram'
 import menuData from '../data/menuData'
-// 시안에서 가져온 예시 사진입니다. 실제 전문가 사진으로 교체할 때 이 세 import를 수정합니다.
-import advisor1 from '../assets/main/advisor1.webp'
-import advisor2 from '../assets/main/advisor2.webp'
-import advisor3 from '../assets/main/advisor3.webp'
+
+// 시안에서 가져온 예시 사진 불러오기
+import advice_img from '../assets/main/imin_advice.png'
 
 // 각 행은 [순번, 제목, 설명]입니다. 아래 map에서 구조 분해로 세 값을 꺼냅니다.
 const benefits = [
@@ -53,7 +52,7 @@ export default function MainPage() {
         </div>
         <div className="club-team">
           {/* 화면 아래쪽 사진은 loading="lazy"로 뷰포트에 가까워질 때 불러옵니다. */}
-          {[advisor1, advisor2, advisor3].map(src => <img key={src} src={src} alt="" loading="lazy" />)}
+          {[advice_img].map(src => <img key={src} src={src} alt="전문가 이미지" loading="lazy" />)}
         </div>
       </section>
       <MonthlyEvent />

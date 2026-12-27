@@ -47,11 +47,17 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
         ))}
         <a href={import.meta.env.BASE_URL + '#experts'}>전문가 소개</a>
       </nav>
-      {onToggleTheme && <button onClick={onToggleTheme} aria-label="테마 전환">{theme === 'dark' ? '☀' : '☾'}</button>}
+      {onToggleTheme && 
+      <button onClick={onToggleTheme} aria-label="테마 전환">
+        {theme === 'dark' ? '☀' : '☾'}
+      </button>}
+      
       {/* tel: 링크는 기기의 전화 앱에서 기존 대표번호로 연결합니다. */}
       <a className="club-button" href="tel:025495993">상담 예약하기 ↗</a>
       <button className="club-toggle" aria-label="메뉴 열기 및 닫기" aria-controls="club-menu"
-        aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>
+        aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? '×' : '☰'}
+      </button>
     </header>
   )
 }
