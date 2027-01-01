@@ -69,7 +69,9 @@ export default function MyBanner() {
                 <small className="mb-[15px] block text-[0.6em] mobile:text-[0.67em]">
                   {banner.id1_title01 ?? banner.id2_title01 ?? banner.id3_title01}
                 </small>
-                <em className="text-gold not-italic">{banner.id1_highlight ?? banner.id2_highlight01}</em>{' '}
+                <em className="text-gold not-italic">
+                  {banner.id1_highlight ?? banner.id2_highlight01}
+                </em>{' '}
                 {banner.id1_title02 ?? banner.id2_title02 ?? banner.id3_title02} {banner.id2_highlight02}
               </h1>
               <p className="mt-9 mb-11 text-xl leading-[1.8] mobile:my-[30px] mobile:text-[clamp(13px,3.65vw,17px)]">
@@ -87,9 +89,15 @@ export default function MyBanner() {
       {/* 퀵메뉴와 요약 정보는 Swiper 밖에 두어 배경과 함께 넘어가지 않도록 합니다. */}
       <aside className="absolute top-[31%] right-0 z-3 w-[92px] bg-[#071b33f5] text-center text-[13px]
         [&_span]:block [&_span]:text-2xl [&_span]:text-gold compact:hidden">
-        <a className={railLink} href="tel:025495993"><span>↗</span>상담 예약</a>
-        <a className={railLink} href="#events"><span>◷</span>설명회</a>
-        <a className={railLink} href="#programs"><span>◎</span>프로그램</a>
+        <a className={railLink} href="tel:025495993">
+          <span>↗</span>상담 예약
+        </a>
+        <a className={railLink} href="#events">
+          <span>◷</span>설명회
+        </a>
+        <a className={railLink} href="#programs">
+          <span>◎</span>프로그램
+        </a>
       </aside>
       {/* dl은 설명 목록입니다. dt에 항목 이름을, dd에 값을 넣고 표시 순서는 CSS에서 바꿉니다. */}
       <dl className={`${contentWidth} absolute inset-x-0 bottom-0 z-2 grid grid-cols-4 bg-[#071b33f5] py-[30px]
