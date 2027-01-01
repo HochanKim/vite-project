@@ -43,6 +43,7 @@ export default function MyBanner() {
   // 기기에서 동작 줄이기를 켰다면 Swiper의 자동 넘김과 전환 애니메이션을 끕니다.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+
   return (
     <section className="relative isolate scroll-mt-[82px] bg-navy text-white" aria-label="이민 컨설팅 안내">
       {/* 기본 전환 간격은 8초입니다. 슬라이드를 바꿀 때 playing을 초기화해 이전 영상을 멈춥니다. */}
@@ -52,7 +53,7 @@ export default function MyBanner() {
         onSlideChange={() => setPlaying(false)}>
         {slideBanners.map(banner => (
           <SwiperSlide className={slideClasses} key={banner.id}>
-            {/* 영상 배너는 뉴욕 사진으로 시작하고, 영상 보기 버튼을 눌렀을 때만 video를 렌더링합니다. => '영상 보기' 버튼 제거 */}
+            {/* 배너의 이미지 or 영상 영역 */}
             {banner.type === 'video' && playing
               ? <video className={`${mediaClasses} w-full`} src={banner.src} autoPlay muted loop playsInline />
               : <img
