@@ -1,0 +1,13 @@
+// 여러 화면에서 반복되는 Tailwind 클래스는 한곳에서 관리합니다.
+export const pageFont = 'font-club tracking-[-0.035em] break-keep'
+export const contentWidth = 'mx-auto w-[min(80%,1252px)]'
+export const sectionSpacing = 'scroll-mt-[82px] py-[clamp(60px,5.4vw,92px)]'
+export const sectionTitle = 'font-club-title font-bold tracking-[-0.055em] leading-[1.32] text-[clamp(29px,2.8vw,44px)] mobile:text-[clamp(23px,6.4vw,31px)]'
+export const sectionLabel = 'mb-[15px] block font-arial text-xs font-semibold leading-[1.5] tracking-[0.16em]'
+export const itemTitle = 'text-[clamp(19px,1.5vw,24px)] font-bold mobile:text-base'
+export const cardGrid = 'mt-[46px] grid grid-cols-4 gap-5 compact:grid-cols-2 mobile:mt-8 mobile:gap-x-3 mobile:gap-y-6'
+export const splitLayout = 'grid grid-cols-[34%_1fr] gap-[30px] compact:grid-cols-1'
+export const listRow = 'flex items-center justify-between gap-[18px] border-t border-rule py-[22px]'
+export const logoLink = 'inline-block flex-none rounded-sm bg-white px-3 py-2 mobile:p-1.5'
+export const logoImage = 'h-auto w-[clamp(150px,13vw,195px)] mobile:w-[clamp(108px,32vw,145px)]'
+export const actionButton = 'inline-flex min-h-[50px] items-center justify-center rounded-sm px-6 font-bold transition-[filter] duration-200 hover:brightness-112'

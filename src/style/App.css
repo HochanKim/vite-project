@@ -1,5 +1,28 @@
 @import "tailwindcss"; /* tailwindcss 설치 */
 
+/* 기존 화면과 같은 너비에서 메뉴와 본문 레이아웃을 전환합니다. */
+@custom-variant compact (@media (max-width: 1150px));
+@custom-variant mobile (@media (max-width: 700px));
+
+@theme {
+  --color-navy: #071b33;
+  --color-gold: #e9c897;
+  --font-club: "Pretendard", "Malgun Gothic", sans-serif;
+  --font-club-title: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+  --font-georgia: Georgia, serif;
+  --font-arial: Arial, sans-serif;
+}
+
+/* 테마가 바뀌면 text-ink, bg-paper 등의 색상도 함께 바뀝니다. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-bronze: var(--bronze);
+  --color-rule: var(--rule);
+  --color-surface: var(--surface-bg);
+}
+
 /* 레이아웃 기본 스타일 적용 (html에서 '.wrap'과 같은 역할) */
 @layer components {
   .section-layout {
@@ -32,6 +55,11 @@
 
 /* 다크/라이트 모드에 따른 배경색과 글자색 설정 */
 :root {
+  --ink: #0b2037;
+  --paper: #f8f6f1;
+  --muted: #526170;
+  --bronze: #8b6539;
+  --rule: #d9dbd8;
   color-scheme: light;
   --page-bg: #fff;
   --page-text: #171717;
@@ -41,6 +69,11 @@
 }
 
 :root[data-theme="dark"] {
+  --ink: #f3f4f6;
+  --paper: #162537;
+  --muted: #bfccdb;
+  --bronze: var(--color-gold);
+  --rule: #42526a;
   color-scheme: dark;
   --page-bg: #121212;
   --page-text: #f5f5f5;
